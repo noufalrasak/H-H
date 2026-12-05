@@ -280,11 +280,11 @@
             <div class="rsvp-fields" id="rsvpFields">
 
                 <label for="rsvpName">Your name
-                    <input id="rsvpName" name="name" type="text" required placeholder="Enter your full name" autocomplete="name">
+                    <input id="rsvpName" name="name" type="text" required maxlength="100" placeholder="Enter your full name" autocomplete="name">
                 </label>
 
                 <label for="rsvpAddress">Address
-                    <input id="rsvpAddress" name="address" type="text" required placeholder="Enter your House Name">
+                    <input id="rsvpAddress" name="address" type="text" required maxlength="300" placeholder="Enter your House Name">
                 </label>
 
                 <label for="rsvpAttending">Will you be attending?
@@ -302,8 +302,7 @@
                 </div>
 
                 <label for="rsvpWish">Share a wish for the couple
-                    <textarea id="rsvpWish" name="wish" rows="4" placeholder="A blessing, a memory, or a little advice…"></textarea>
-                </label>
+                    <textarea id="rsvpWish" name="wish" rows="4" maxlength="1000" placeholder="A blessing, a memory, or a little advice…"></textarea>
 
                 <p id="rsvpError" class="error" role="alert" hidden></p>
 
