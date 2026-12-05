@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>document.documentElement.classList.add('js');</script>
+    <title>Haneena &amp; Hafis · Wedding Invitation</title>
+
+    <!-- Start loading the envelope picture early -->
+    <link rel="preload" as="image" href="assets/images/envelope.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;600;700&family=Great+Vibes&family=Italiana&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/envelope.css">
+</head>
+
+<body>
+   
+    <!-- ============================================================
+         ENVELOPE INTRO
+         ============================================================ -->
+    <div class="envelope-screen" id="envelopeScreen">
+        <div class="env-bg"></div>
+        <button class="envelope" id="envelopeBtn" aria-label="Open the invitation">
+            <span class="env-stage">
+                <span class="env-shadow"></span>
+                <span class="env-photo"></span>
+                <span class="env-inside"></span>
+                <span class="env-card">
+                    <small>You are invited</small>
+                    <strong>Haneena &amp; Hafis</strong>
+                    <em>Nikah · 09 January 2027</em>
+                </span>
+                <span class="env-body"></span>
+                <span class="env-flap">
+                    <span class="env-flap-front"></span>
+                    <span class="env-flap-back"></span>
+                </span>
+            </span>
+        </button>
+    </div>
+    <noscript><style>.envelope-screen { display: none; }</style></noscript>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header>
+
+        <!-- Navigation -->
+
+        <!-- Music toggle (icon swaps between music-2 and pause via JS) -->
+        <button class="music" id="musicBtn" aria-label="Play melody">
+            <i data-lucide="music-2"></i>
+        </button>
+        <audio id="bgMusic" src="assets/audio/background-music.mp3" loop preload="none"></audio>
+
+        <!-- Hero copy -->
+
+        <!-- Countdown -->
+
+    </header>
+
+    <!-- ============================================================
+         1. Home
+         ============================================================ -->
+    <section class="home" id="home">
+        <a class="scroll-cue" href="#contacts" aria-label="Scroll down to the invitation">
+            <span>Scroll</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- ============================================================
+         2 + 3. CONTENTS and IMAGE (one shared background)
+         ============================================================ -->
+    <div class="story">
+
+        <!-- ============================================================
+             2. CONTENTS
+             ============================================================ -->
+        <section class="contacts" id="contacts">
+            <div class="invite">
+
+                <h2 class="invite-title">Two Hearts, One Path</h2>
+                <div class="invite-ornament" aria-hidden="true"></div>
+
+                <p class="invite-parents">Mr. Muhammad Haneefa<br>&amp;<br>Mrs. Ummu Salma</p>
+                <p class="invite-address">Purayath Parambil (H)</p>
+
+                <p class="invite-line">With great joy, we cordially invite you and your family to join us in celebrating the wedding ceremony of our daughter</p>
+
+                <div class="invite-couple">
+                    <span class="invite-name">Haneena</span>
+                    <br><span class="invite-with">with</span><br>
+                    <span class="invite-name">Hafis</span>
+                </div>
+
+                <p class="invite-parents">S/o Mr. Ashraf &amp; Mrs. Saleena</p>
+                <p class="invite-address">Mannigayil(H)</p>
+
+                <p class="invite-compliments">With Best Compliments</p>
+                <p class="invite-address">Hamda, Hadi, Hani</p>
+
+                <div class="invite-ornament" aria-hidden="true"></div>
+
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+             3. IMAGE
+             ============================================================ -->
+        <section class="photo-section" id="photo">
+            <figure class="polaroid">
+                <img src="assets/images/couple.jpg" alt="Haneena and Hafis together" loading="lazy">
+                <figcaption>
+                    <button class="heart-btn" type="button" aria-label="Send some love">
+                        <svg class="polaroid-heart" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </button>
+                    <span>These two little kids are getting married</span>
+                </figcaption>
+            </figure>
+        </section>
+
+    </div><!-- /.story -->
+    <!-- ============================================================
+         4. EVENT
+         ============================================================ -->
+    <section id="event" class="section">
+        <div class="section-inner">
+            <div class="eyebrow reveal">Join Us</div>
+            <h2 class="sec-title reveal">Event</h2>
+            <div class="ornament reveal" aria-hidden="true">✦ ✦ ✦</div>
+
+            <div class="event-card reveal">
+                <div class="event-icon">💍</div>
+                <h3 class="event-name">Nikah Ceremony</h3>
+
+                <p class="event-date">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>09 January 2027</span>
+                </p>
+
+                <p class="event-time">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>10:30 AM</span>
+                </p>
+            </div>
+
+            <div class="countdown reveal" id="countdown" role="timer" aria-label="Time left until the Nikah ceremony">
+                <p class="cd-title">Counting down to the big day</p>
+
+                <div class="cd-grid">
+                    <div class="cd-box">
+                        <span class="cd-num" data-unit="days">00</span>
+                        <span class="cd-label">Days</span>
+                    </div>
+                    <div class="cd-box">
+                        <span class="cd-num" data-unit="hours">00</span>
+                        <span class="cd-label">Hours</span>
+                    </div>
+                    <div class="cd-box">
+                        <span class="cd-num" data-unit="minutes">00</span>
+                        <span class="cd-label">Minutes</span>
+                    </div>
+                    <div class="cd-box">
+                        <span class="cd-num" data-unit="seconds">00</span>
+                        <span class="cd-label">Seconds</span>
+                    </div>
+                </div>
+
+                <p class="cd-done" hidden>The celebration has begun. Thank you for being part of it!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         5. VENUE
+         ============================================================ -->
+    <section id="venue" class="section">
+        <div class="section-inner">
+            <div class="eyebrow reveal">Location</div>
+            <h2 class="sec-title reveal">Venue</h2>
+            <div class="ornament reveal">✦ ✦ ✦</div>
+            <div class="venue-card reveal">
+                <div class="venue-icon">💐</div>
+                <h3 class="venue-name">Crystal Plaza Auditorium</h3>
+                <p class="venue-address">Kadungathukund Near<br>Kalpakanchery<br>Malappuram,Kerala</p>
+                <div class="map-embed">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3917.306045268742!2d75.98040327488461!3d10.94023848921872!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7b3e9b393eabd%3A0xeffbe7270df3ea21!2sCrystal%20Plaza!5e0!3m2!1sen!2sin!4v1795773038601!5m2!1sen!2sin"
+                        title="Map showing Crystal Plaza Auditorium"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/ub7nG1LA6uf7iZyt6?g_st=ic" target="_blank" rel="noopener" class="map-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Open in Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+       <!-- ============================================================
+         6. FAMILY CONTACTS
+         ============================================================ -->
+    <section id="family-contacts" class="section section-alt">
+        <div class="section-inner">
+
+            <div class="eyebrow reveal">Get in Touch</div>
+            <h2 class="sec-title reveal">Family Contacts</h2>
+            <div class="ornament reveal" aria-hidden="true">✦ ✦ ✦</div>
+
+            <div class="contacts-grid">
+
+                <div class="contact-card reveal">
+                    <div class="contact-name">Muhammad Haneefa</div>
+                    <div class="contact-role">Father of Bride</div>
+                    <a href="tel:+917561039509" class="contact-call" aria-label="Call Muhammad Haneefa">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Call
+                    </a>
+                </div>
+
+                <div class="contact-card reveal">
+                    <div class="contact-name">Ummu salma</div>
+                    <div class="contact-role">Mother of Bride</div>
+                    <a href="tel:+919645754724" class="contact-call" aria-label="Call Ummu salma">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Call
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         7. RSVP
+         ============================================================ -->
+    <section class="rsvp" id="rsvp">
+
+        <!-- Left copy -->
+        <div class="rsvp-copy">
+            <p class="kicker">Kindly reply by 09 January</p>
+            <h2>Will you join us?</h2>
+            <p>Your presence is the loveliest gift. Let us know if we'll have the joy of celebrating with you.</p>
+        </div>
+
+        <!-- RSVP form -->
+        <form id="rsvpForm" novalidate>
+
+            <div class="rsvp-fields" id="rsvpFields">
+
+                <label for="rsvpName">Your name
+                    <input id="rsvpName" name="name" type="text" required placeholder="Enter your full name" autocomplete="name">
+                </label>
+
+                <label for="rsvpAddress">Address
+                    <input id="rsvpAddress" name="address" type="text" required placeholder="Enter your House Name">
+                </label>
+
+                <label for="rsvpAttending">Will you be attending?
+                    <select id="rsvpAttending" name="attending" required>
+                        <option value="" disabled selected>Select your response</option>
+                        <option value="Attending">Joyfully accepts</option>
+                        <option value="Not Attending">Regretfully declines</option>
+                    </select>
+                </label>
+
+                <div id="guestsWrap">
+                    <label for="rsvpGuests">Number of guests
+                        <input id="rsvpGuests" name="guests" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    </label>
+                </div>
+
+                <label for="rsvpWish">Share a wish for the couple
+                    <textarea id="rsvpWish" name="wish" rows="4" placeholder="A blessing, a memory, or a little advice…"></textarea>
+                </label>
+
+                <p id="rsvpError" class="error" role="alert" hidden></p>
+
+                <button type="submit" class="button" id="rsvpSubmit">
+                    <span class="btn-label">Send my response</span> <i data-lucide="send"></i>
+                </button>
+
+            </div>
+
+            <!-- Thank-you message (replaces the form after it is sent) -->
+            <div id="rsvpSuccess" class="success" role="status" aria-live="polite" hidden>
+                <div class="success-icon" aria-hidden="true">💌</div>
+                <h3 class="success-title">Thank you!</h3>
+                <p class="success-text">Your response is with us.</p>
+                <button type="button" class="button" id="rsvpEdit">Change my response</button>
+            </div>
+
+        </form>
+
+    </section><!-- /.rsvp -->
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer>
+        <div class="footer-mark">H <em class="amp">&amp;</em> H</div>
+        <p class="footer-note">We can't wait to celebrate with you.</p>
+
+        <div class="contact">
+            <span>
+                Need help?<br>
+              <a href="https://www.instagram.com/_noufalrasak/">Contact me</a>
+            </span>
+               <i data-lucide="mail"></i>
+        </div>
+    </footer>
+
+        <!-- ============================================================
+         script for music
+         ============================================================ -->
+
+        <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="assets/js/music.js"></script>
+
+        <!-- ============================================================
+         script for envelope
+         ============================================================ -->
+
+    <script src="assets/js/envelope.js"></script>
+
+        <!-- ============================================================
+         script for countdown
+         ============================================================ -->
+
+    <script src="assets/js/countdown.js"></script>
+
+        <!-- ============================================================
+         script for rsvp DB Supabase
+         ============================================================ -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+
+    <script src="assets/js/rsvp.js"></script>
+
+        <!-- ============================================================
+         script for sparkle
+         ============================================================ -->
+
+    <script src="assets/js/sparkle.js"></script>
+
+        <!-- ============================================================
+         script for hearts
+         ============================================================ -->
+   
+    <script src="assets/js/hearts.js"></script>
+
+        <!-- ============================================================
+         script for scroll
+         ============================================================ -->
+   
+    <script src="assets/js/scroll.js"></script>
+
+
+</body>
+</html>

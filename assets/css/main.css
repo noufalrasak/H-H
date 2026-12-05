@@ -1,0 +1,1152 @@
+/* ============================================================
+   HEADER
+   ============================================================ */
+body {
+    margin: 0;
+    background-color: #3a0615;
+}
+
+/* MUSIC TOGGLE */
+.music {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    z-index: 1000;
+    min-width: 56px;
+    min-height: 44px;
+    box-sizing: border-box;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(70, 60, 60, 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border-radius: 100px;
+    padding: 10px 18px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.music svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.5;
+}
+
+
+/* ============================================================
+   1. Home
+   ============================================================ */
+.home {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* Background picture (fades out softly at the bottom) */
+.home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #5a0f24;
+    background-image: url(../images/hero-mobile.jpg);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent);
+}
+
+/* Tablets held upright: keep the top of the frame in view */
+@media (min-aspect-ratio: 13/20) and (max-aspect-ratio: 1/1) {
+    .home::before {
+        background-position: center 20%;
+    }
+}
+
+/* Landscape screens: laptops, desktops, TVs, tablets held sideways (16:9) */
+@media (min-aspect-ratio: 1/1) {
+    .home::before {
+        background-image: url(../images/hero-desktop.jpg);
+        background-position: center center;
+    }
+}
+
+/* ============================================================
+   2 + 3. SHARED BACKGROUND (CONTENTS-IMAGE)
+   ============================================================ */
+.story {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Picture that fades in at the top and out at the bottom, so there is no hard line */
+.story::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #341311 url(../images/invitation-background.jpg) center top / 100% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70px, #000 calc(100% - 140px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 70px, #000 calc(100% - 140px), transparent);
+}
+
+.story::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #dfbb81, transparent);
+}
+
+/* ============================================================
+   2. CONTENTS
+   ============================================================ */
+.contacts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: transparent;
+    padding: max(210px, 52vw) clamp(16px, 5vw, 24px) clamp(20px, 4vw, 36px);
+}
+
+.invite {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.invite-title {
+    font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+    font-size: clamp(28px, 6vw, 54px);
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-transform: capitalize;
+    color: #f0d18f;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* Gold line with a diamond in the middle */
+.invite-ornament {
+    position: relative;
+    width: min(240px, 62%);
+    height: 9px;
+    margin: 0 auto clamp(14px, 3vw, 22px);
+    background:
+        linear-gradient(90deg, transparent, #dfbb81) left center / calc(50% - 14px) 1px no-repeat,
+        linear-gradient(90deg, #dfbb81, transparent) right center / calc(50% - 14px) 1px no-repeat;
+}
+
+.invite-ornament::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: #dfbb81;
+    transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 8px rgba(223, 187, 129, 0.5);
+}
+
+.invite-address + .invite-ornament {
+    margin-top: clamp(20px, 4vw, 30px);
+    margin-bottom: 0;
+}
+
+.invite-parents {
+    font-family: 'DM Sans', 'Lato', sans-serif;
+    font-size: clamp(14px, 3.2vw, 22px);
+    font-weight: 700;
+    letter-spacing: clamp(1.5px, 0.5vw, 3px);
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: #dfbb81;
+    margin: clamp(14px, 3vw, 22px) 0 6px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.invite-address {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(16px, 2.8vw, 19px);
+    line-height: 1.5;
+    color: #e8d2a6;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.invite-line {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(16px, 2.8vw, 20px);
+    font-weight: 600;
+    color: #f5ead8;
+    max-width: 760px;
+    margin: clamp(12px, 3vw, 18px) auto 0;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   name font for couple
+   ============================================================ */
+@font-face {
+    font-family: 'HughIsLife';
+    src: url('../fonts/hugh-is-life.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.invite-couple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 22px 0 28px;
+    gap: 2px;
+}
+
+.invite-name {
+    font-family: 'HughIsLife', cursive;
+    font-size: clamp(85px, 21vw, 125px);
+    line-height: 0.9;
+    color: #f0d18f;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.invite-with {
+    font-size: clamp(16px, 4vw, 22px);
+    line-height: 1;
+    letter-spacing: 4px;
+    margin: 8px 0;
+    color: #f5ead8;
+}
+.invite-compliments {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(14px, 2.6vw, 16px);
+    font-weight: 700;
+    color: #f5ead8;
+    margin: clamp(18px, 4vw, 28px) 0 6px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   3. IMAGE
+   ============================================================ */
+.photo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: transparent;
+    padding: clamp(16px, 4vw, 30px) 24px clamp(50px, 9vw, 90px);
+}
+
+.polaroid {
+    margin: 0;
+    width: min(100%, 380px);
+    background: #fff;
+    padding: 18px 18px 0;
+    box-sizing: border-box;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    transform: rotate(-1.5deg);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+}
+
+.polaroid figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 10px 26px;
+    text-align: center;
+}
+
+.polaroid-heart {
+    color: #d6336c;
+    transition: fill 0.3s ease;
+}
+
+/* The heart is a hidden button: tap it for a shower of hearts */
+.heart-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -13px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d6336c;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.heart-btn .polaroid-heart {
+    animation: heartBeat 3s ease-in-out infinite;
+}
+
+.heart-btn.liked .polaroid-heart {
+    fill: currentColor;
+}
+
+.heart-btn:focus-visible {
+    outline: 2px solid #d6336c;
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+@keyframes heartBeat {
+    0%, 62%, 100% { transform: scale(1); }
+    70% { transform: scale(1.18); }
+    78% { transform: scale(1); }
+    86% { transform: scale(1.12); }
+}
+
+.polaroid figcaption span {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(18px, 4.5vw, 22px);
+    color: #2b2b2b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heart-btn .polaroid-heart {
+        animation: none;
+    }
+}
+
+/* ============================================================
+   4. EVENT
+   ============================================================ */
+#event {
+    background: transparent;
+    padding: clamp(50px, 10vw, 90px) clamp(14px, 4vw, 24px);
+}
+
+#event .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#event .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #dfbb81;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+#event .sec-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 400;
+    color: #f0d18f;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+#event .ornament {
+    color: #dfbb81;
+    letter-spacing: 8px;
+    font-size: 14px;
+    margin-bottom: clamp(24px, 6vw, 40px);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.event-card {
+    background: rgba(50, 6, 20, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid #dfbb81;
+    border-radius: 20px;
+    padding: clamp(22px, 5vw, 38px) clamp(16px, 4vw, 28px);
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.event-icon {
+    font-size: 38px;
+    margin-bottom: 14px;
+}
+
+.event-name {
+    font-family: 'Italiana', serif;
+    font-size: clamp(19px, 4vw, 26px);
+    color: #f0d18f;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.event-date,
+.event-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(14px, 2.8vw, 17px);
+    color: #e8d2a6;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.event-date svg,
+.event-time svg {
+    flex-shrink: 0;
+    color: #dfbb81;
+}
+
+/* COUNTDOWN */
+.countdown {
+    width: 100%;
+    max-width: 560px;
+    margin: clamp(18px, 4vw, 28px) auto 0;
+}
+
+.cd-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #dfbb81;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(8px, 2.4vw, 14px);
+}
+
+.cd-box {
+    background: rgba(50, 6, 20, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid #dfbb81;
+    border-radius: 16px;
+    padding: clamp(12px, 3.4vw, 20px) 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.cd-num {
+    display: block;
+    font-family: 'Italiana', serif;
+    font-size: clamp(26px, 8vw, 44px);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: #f0d18f;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.cd-label {
+    display: block;
+    margin-top: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(9px, 2.4vw, 11px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8d2a6;
+}
+
+.cd-done {
+    margin: 0;
+    padding: 18px 16px;
+    background: rgba(50, 6, 20, 0.72);
+    border: 1.5px solid #dfbb81;
+    border-radius: 16px;
+    font-family: 'Italiana', serif;
+    font-size: clamp(18px, 4vw, 24px);
+    color: #f0d18f;
+}
+
+.cd-done[hidden],
+.cd-grid[hidden] {
+    display: none;
+}
+/* ============================================================
+   5. VENUE
+   ============================================================ */
+#venue {
+    background: transparent;
+    padding: clamp(50px, 10vw, 90px) clamp(14px, 4vw, 24px);
+}
+
+#venue .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#venue .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #dfbb81;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+#venue .sec-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 400;
+    color: #f0d18f;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+#venue .ornament {
+    color: #dfbb81;
+    letter-spacing: 8px;
+    font-size: 14px;
+    margin-bottom: clamp(24px, 6vw, 40px);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.venue-card {
+    background: rgba(50, 6, 20, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid #dfbb81;
+    border-radius: 20px;
+    padding: clamp(22px, 5vw, 38px) clamp(16px, 4vw, 28px);
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.venue-icon {
+    font-size: 38px;
+    margin-bottom: 14px;
+}
+
+.venue-name {
+    font-family: 'Italiana', serif;
+    font-size: clamp(19px, 4vw, 26px);
+    color: #f0d18f;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.venue-address {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(14px, 2.8vw, 17px);
+    color: #e8d2a6;
+    line-height: 1.9;
+    margin: 0 0 22px;
+}
+
+.map-embed {
+    width: 100%;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(223, 187, 129, 0.5);
+}
+
+.map-embed iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 220px;
+    max-height: 420px;
+    border: 0;
+}
+
+.map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 26px;
+    box-sizing: border-box;
+    background: #dfbb81;
+    color: #3a0615;
+    text-decoration: none;
+    border-radius: 8px;
+    font-family: 'Italiana', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    transition: background 0.25s, transform 0.2s;
+}
+
+.map-btn:hover,
+.map-btn:focus-visible {
+    background: #f0d18f;
+    transform: translateY(-2px);
+}
+
+/* Small phones: full-width button */
+@media (max-width: 480px) {
+    .map-btn {
+        width: 100%;
+    }
+
+    .map-embed iframe {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+
+/* ============================================================
+   6. FAMILY CONTACTS
+   ============================================================ */
+.section-alt {
+    background: transparent;
+    padding: 90px 24px;
+}
+
+.section-alt .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-alt .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #dfbb81;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.section-alt .sec-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 400;
+    color: #f0d18f;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.section-alt .ornament {
+    color: #dfbb81;
+    letter-spacing: 8px;
+    font-size: 14px;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 260px));
+    justify-content: center;
+    gap: 14px;
+}
+
+.contact-card {
+    background: rgba(50, 6, 20, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid #dfbb81;
+    border-radius: 16px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+}
+
+.contact-name {
+    font-family: 'Italiana', serif;
+    font-size: clamp(15px, 3.2vw, 19px);
+    color: #f0d18f;
+    font-weight: 400;
+    margin-bottom: 3px;
+}
+
+.contact-role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #e8d2a6;
+    font-style: italic;
+    margin-bottom: 14px;
+}
+
+.contact-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1.5px solid #dfbb81;
+    color: #dfbb81;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: 'Italiana', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: background 0.25s, color 0.25s;
+}
+
+.contact-call:hover,
+.contact-call:focus-visible {
+    background: #dfbb81;
+    color: #3a0615;
+}
+/* ============================================================
+   7. RSVP
+   ============================================================ */
+.rsvp {
+    background: transparent;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+    padding: clamp(50px, 9vw, 90px) max(6vw, 24px);
+}
+
+.rsvp-copy {
+    max-width: 490px;
+    justify-self: end;
+}
+
+.rsvp .kicker {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #dfbb81;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.rsvp-copy h2 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #f0d18f;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.rsvp-copy > p:not(.kicker) {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e8d2a6;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* FORM */
+.rsvp form {
+    background: rgba(50, 6, 20, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid #dfbb81;
+    border-radius: 20px;
+    padding: 42px;
+    width: 100%;
+    max-width: 540px;
+    justify-self: start;
+    box-sizing: border-box;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.rsvp-fields {
+    transition: opacity 0.35s ease;
+}
+
+.rsvp-fields.fade {
+    opacity: 0;
+}
+
+.rsvp label {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #dfbb81;
+    margin-bottom: 20px;
+    transition: color 0.25s;
+}
+
+.rsvp input,
+.rsvp select,
+.rsvp textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid rgba(223, 187, 129, 0.55);
+    background: transparent;
+    padding: 12px 0;
+    font: 16px 'DM Sans', sans-serif;
+    color: #f5ead8;
+    outline: none;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: border-color 0.25s;
+}
+
+.rsvp input::placeholder,
+.rsvp textarea::placeholder {
+    color: rgba(232, 210, 166, 0.55);
+}
+
+.rsvp select option {
+    background: #3a0615;
+    color: #f0d18f;
+}
+
+.rsvp input:focus,
+.rsvp select:focus,
+.rsvp textarea:focus {
+    border-bottom-color: #f0d18f;
+}
+
+.rsvp textarea {
+    resize: vertical;
+}
+
+/* Missing or wrong answers */
+.rsvp label.invalid {
+    color: #ff9aa8;
+}
+
+.rsvp label.invalid input,
+.rsvp label.invalid select,
+.rsvp label.invalid textarea {
+    border-bottom-color: #ff9aa8;
+}
+
+.error {
+    margin: 0 0 14px;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #ff9aa8;
+}
+
+/* Button */
+.rsvp .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 12px 26px;
+    box-sizing: border-box;
+    background: #dfbb81;
+    color: #3a0615;
+    border: 0;
+    border-radius: 8px;
+    font-family: 'Italiana', serif;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s, opacity 0.25s;
+}
+
+.rsvp .button:hover,
+.rsvp .button:focus-visible {
+    background: #f0d18f;
+    transform: translateY(-2px);
+}
+
+.rsvp .button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+/* Thank-you message */
+.success {
+    text-align: center;
+    padding: 18px 0;
+}
+
+.success.show {
+    animation: successIn 0.6s ease both;
+}
+
+@keyframes successIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+.success-icon {
+    font-size: 44px;
+    margin-bottom: 10px;
+}
+
+.success-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(26px, 6vw, 34px);
+    font-weight: 400;
+    color: #f0d18f;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.success-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #e8d2a6;
+    margin: 0;
+}
+
+/* Footer "Need help?" link (the footer uses this class) */
+.contact {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    margin-top: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #e8d2a6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.contact svg,
+.contact a {
+    color: #dfbb81;
+}
+
+.contact a:hover {
+    color: #f0d18f;
+}
+
+/* Mobile: stack copy above form */
+@media (max-width: 800px) {
+    .rsvp {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 50px 20px;
+    }
+
+    .rsvp-copy {
+        text-align: center;
+    }
+
+    .rsvp-copy,
+    .rsvp form {
+        justify-self: center;
+    }
+
+    .contact {
+        justify-content: center;
+        text-align: left;
+    }
+
+    .rsvp form {
+        padding: 28px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rsvp-fields {
+        transition: none;
+    }
+
+    .success.show {
+        animation: none;
+    }
+}
+
+/* ============================================================
+   SCROLLING
+   ============================================================ */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fixed background layer (works on iPhone, unlike background-attachment: fixed) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    background: url(../images/rsvp-background.jpg) center / cover no-repeat;
+}
+
+/* Fade-up when sections scroll into view */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.js .reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* "Scroll" hint at the bottom of Home */
+.home {
+    position: relative;
+}
+
+.scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    color: #dfbb81;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    transition: opacity 0.4s ease;
+}
+
+.scroll-cue svg {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    animation: cueBounce 1.8s ease-in-out infinite;
+}
+
+.scroll-cue.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes cueBounce {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(7px); opacity: 0.5; }
+}
+
+/* Thin gold progress line at the very top (optional) */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 900;
+    pointer-events: none;
+    background: linear-gradient(90deg, #dfbb81, #f0d18f);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-cue svg {
+        animation: none;
+    }
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    background: rgba(30, 4, 12, 0.88);
+    border-top: 1px solid rgba(223, 187, 129, 0.35);
+    text-align: center;
+    padding: clamp(44px, 9vw, 70px) 20px calc(36px + env(safe-area-inset-bottom));
+}
+
+.footer-mark {
+    font-family: 'Italiana', Georgia, serif;
+    font-size: clamp(44px, 12vw, 64px);
+    line-height: 1.1;
+    color: #f0d18f;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.footer-mark .amp {
+    font-size: 1.15em;
+    color: #dfbb81;
+}
+
+.footer-note {
+    font-family: 'Italiana', Georgia, serif;
+    font-size: clamp(17px, 4.4vw, 22px);
+    color: #e8d2a6;
+    margin: 12px 0 26px;
+}
+
+.footer-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border: 1.5px solid #dfbb81;
+    border-radius: 40px;
+    color: #dfbb81;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: background 0.25s, color 0.25s;
+}
+
+.footer-contact:hover,
+.footer-contact:focus-visible {
+    background: #dfbb81;
+    color: #3a0615;
+}
+
+/* ============================================================
+   LOADING ORDER
+   The envelope loads first; the big section pictures start right after
+   ============================================================ */
+html.js:not(.go) body::before,
+html.js:not(.go) .home::before,
+html.js:not(.go) .story::before {
+    background-image: none;
+}
